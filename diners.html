@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D Dining Philosophers</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dining Philosophers Problem</h1>
+        <p>3D Synchronization Simulation</p>
+    </header>
+
+    <main>
+
+        <section class="simulation-container">
+
+            <div id="scene"></div>
+
+            <div class="controls">
+                <button id="startBtn">Start</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+
+        </section>
+
+        <section class="information">
+
+            <h2>Philosopher Status</h2>
+
+            <div id="philosopherStatus" class="status-grid"></div>
+
+            <div class="legend">
+                <p><span class="blue"></span> Thinking</p>
+                <p><span class="yellow"></span> Hungry</p>
+                <p><span class="green"></span> Eating</p>
+            </div>
+
+            <p id="simulationStatus">
+                Simulation is ready.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Operating Systems | Dining Philosophers Algorithm</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
