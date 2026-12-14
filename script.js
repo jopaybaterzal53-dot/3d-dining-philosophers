@@ -1,6 +1,7 @@
 
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+
 const TOTAL = 5;
 
 const sceneContainer = document.getElementById("scene");
@@ -16,7 +17,8 @@ const camera = new THREE.PerspectiveCamera(
 );
 
 
-camera.position.set(8, 7, 8);
+camera.position.set(0, 15, 0);
+camera.up.set(0, 0, -1);
 camera.lookAt(0, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({
@@ -31,18 +33,6 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 sceneContainer.appendChild(renderer.domElement);
-const controls = new OrbitControls(
-    camera,
-    renderer.domElement
-);
-
-controls.enableDamping = true;
-controls.dampingFactor = 0.05;
-
-controls.minDistance = 6;
-controls.maxDistance = 20;
-
-controls.maxPolarAngle = Math.PI / 2;
 
 
 
@@ -145,6 +135,9 @@ for (let i = 0; i < 4; i++) {
     scene.add(decoration);
 }
 
+// ======================================
+// 6. CREATE PLATES
+// ======================================
 
 const plates = [];
 
@@ -157,6 +150,7 @@ for (let i = 0; i < TOTAL; i++) {
 
     const plateGroup = new THREE.Group();
 
+    // White outer plate
     const outer = new THREE.Mesh(
         new THREE.CylinderGeometry(
             0.55, 0.55, 0.09, 32
@@ -164,7 +158,7 @@ for (let i = 0; i < TOTAL; i++) {
         material(0xffffff)
     );
 
- 
+    // Blue inner plate
     const inner = new THREE.Mesh(
         new THREE.CylinderGeometry(
             0.43, 0.43, 0.04, 32
@@ -183,7 +177,9 @@ for (let i = 0; i < TOTAL; i++) {
     plates.push(plateGroup);
 }
 
-
+// ======================================
+// 7. CREATE 3D FORKS
+// ======================================
 
 const forks = [];
 
@@ -193,7 +189,7 @@ function createFork() {
 
     const forkMaterial = material(colors.fork);
 
-
+    // Fork handle
     const handle = new THREE.Mesh(
         new THREE.BoxGeometry(0.10, 0.07, 0.65),
         forkMaterial
@@ -203,6 +199,7 @@ function createFork() {
 
     group.add(handle);
 
+    // Fork head
     const head = new THREE.Mesh(
         new THREE.BoxGeometry(0.32, 0.07, 0.16),
         forkMaterial
@@ -212,7 +209,7 @@ function createFork() {
 
     group.add(head);
 
-    
+    // Fork teeth
     for (let i = 0; i < 4; i++) {
 
         const tooth = new THREE.Mesh(
@@ -250,7 +247,9 @@ for (let i = 0; i < TOTAL; i++) {
     forks.push(fork);
 }
 
-
+// ======================================
+// 8. CREATE 3D PHILOSOPHERS
+// ======================================
 
 const philosophers = [];
 
@@ -258,6 +257,7 @@ function createPhilosopher(color) {
 
     const group = new THREE.Group();
 
+    // Body
     const body = new THREE.Mesh(
         new THREE.CylinderGeometry(
             0.38, 0.48, 0.65, 32
@@ -690,6 +690,7 @@ function animate() {
 
         const philosopher = philosophers[i];
 
+        // Small animation
         if (states[i] === "Eating" && !paused) {
 
             philosopher.position.y =
@@ -703,11 +704,8 @@ function animate() {
         } else {
 
             philosopher.position.y = 0;
-
         }
     }
-
-    controls.update();
 
     renderer.render(scene, camera);
 }
