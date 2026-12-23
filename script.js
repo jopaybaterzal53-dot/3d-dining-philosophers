@@ -17,8 +17,7 @@ const camera = new THREE.PerspectiveCamera(
 );
 
 
-camera.position.set(0, 15, 0);
-camera.up.set(0, 0, -1);
+camera.position.set(10, 8, 10);
 camera.lookAt(0, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({
@@ -57,9 +56,9 @@ scene.add(mainLight);
 
 const colors = {
     table: 0x419fe5,
-    plate: 0x9bdcf5,
+    plate: 0x9bdcf6,
     fork: 0xef713f,
-    food: 0xf5b942,
+    food: 0xf5b943,
 
     Thinking: 0x3b82f6,
     Hungry: 0xfacc15,
@@ -135,9 +134,7 @@ for (let i = 0; i < 4; i++) {
     scene.add(decoration);
 }
 
-// ======================================
-// 6. CREATE PLATES
-// ======================================
+
 
 const plates = [];
 
@@ -150,7 +147,7 @@ for (let i = 0; i < TOTAL; i++) {
 
     const plateGroup = new THREE.Group();
 
-    // White outer plate
+
     const outer = new THREE.Mesh(
         new THREE.CylinderGeometry(
             0.55, 0.55, 0.09, 32
@@ -158,7 +155,7 @@ for (let i = 0; i < TOTAL; i++) {
         material(0xffffff)
     );
 
-    // Blue inner plate
+
     const inner = new THREE.Mesh(
         new THREE.CylinderGeometry(
             0.43, 0.43, 0.04, 32
@@ -177,9 +174,7 @@ for (let i = 0; i < TOTAL; i++) {
     plates.push(plateGroup);
 }
 
-// ======================================
-// 7. CREATE 3D FORKS
-// ======================================
+
 
 const forks = [];
 
@@ -199,7 +194,7 @@ function createFork() {
 
     group.add(handle);
 
-    // Fork head
+  
     const head = new THREE.Mesh(
         new THREE.BoxGeometry(0.32, 0.07, 0.16),
         forkMaterial
@@ -209,7 +204,7 @@ function createFork() {
 
     group.add(head);
 
-    // Fork teeth
+  
     for (let i = 0; i < 4; i++) {
 
         const tooth = new THREE.Mesh(
@@ -247,9 +242,6 @@ for (let i = 0; i < TOTAL; i++) {
     forks.push(fork);
 }
 
-// ======================================
-// 8. CREATE 3D PHILOSOPHERS
-// ======================================
 
 const philosophers = [];
 
@@ -257,7 +249,7 @@ function createPhilosopher(color) {
 
     const group = new THREE.Group();
 
-    // Body
+
     const body = new THREE.Mesh(
         new THREE.CylinderGeometry(
             0.38, 0.48, 0.65, 32
@@ -269,7 +261,7 @@ function createPhilosopher(color) {
 
     group.add(body);
 
-    // Head
+
     const head = new THREE.Mesh(
         new THREE.SphereGeometry(
             0.43, 32, 32
@@ -281,7 +273,6 @@ function createPhilosopher(color) {
 
     group.add(head);
 
-    // Hair
     const hair = new THREE.Mesh(
         new THREE.SphereGeometry(
             0.44, 32, 32
@@ -294,7 +285,7 @@ function createPhilosopher(color) {
 
     group.add(hair);
 
-    // Eyes
+  
     for (let i = 0; i < 2; i++) {
 
         const eye = new THREE.Mesh(
@@ -327,7 +318,7 @@ for (let i = 0; i < TOTAL; i++) {
 
     philosopher.position.set(x, 0, z);
 
-    // Face toward the table
+
     philosopher.rotation.y = -angle + Math.PI / 2;
 
     scene.add(philosopher);
@@ -335,9 +326,7 @@ for (let i = 0; i < TOTAL; i++) {
     philosophers.push(philosopher);
 }
 
-// ======================================
-// 9. DINING PHILOSOPHERS ALGORITHM
-// ======================================
+
 
 const states = Array(TOTAL).fill("Thinking");
 
@@ -363,7 +352,7 @@ function updateStatus(i, state) {
         statusColors[state]
     );
 
-    // Update HTML status card
+ 
     const statusText = document.getElementById(
         "state-" + i
     );
@@ -382,13 +371,10 @@ function updateStatus(i, state) {
             statusColors[state].toString(16).padStart(6, "0");
     }
 
-    // Update forks
+
     updateForks();
 }
 
-// ======================================
-// 10. CREATE STATUS CARDS
-// ======================================
 
 const statusContainer = document.getElementById(
     "philosopherStatus"
@@ -412,9 +398,6 @@ for (let i = 0; i < TOTAL; i++) {
     statusContainer.appendChild(card);
 }
 
-// ======================================
-// 11. FORK STATUS
-// ======================================
 
 function updateForks() {
 
@@ -440,13 +423,6 @@ function updateForks() {
     }
 }
 
-// ======================================
-// 12. SYNCHRONIZATION
-// ======================================
-
-// A philosopher can eat only when
-// both neighboring philosophers are not eating.
-
 function canEat(i) {
 
     const left = (i + TOTAL - 1) % TOTAL;
@@ -458,9 +434,6 @@ function canEat(i) {
     );
 }
 
-// Grant forks to eligible philosophers.
-// This allows non-neighboring philosophers
-// to eat at the same time.
 
 function processQueue() {
 
@@ -491,7 +464,7 @@ function processQueue() {
     }
 }
 
-// Request permission to eat
+
 
 function acquireForks(i, token) {
 
@@ -508,9 +481,7 @@ function acquireForks(i, token) {
     });
 }
 
-// ======================================
-// 13. PAUSE-AWARE WAIT
-// ======================================
+
 
 async function waitTime(ms, token) {
 
@@ -540,31 +511,28 @@ async function waitTime(ms, token) {
     return running && token === runId;
 }
 
-// ======================================
-// 14. PHILOSOPHER ACTIVITY
-// ======================================
+
 
 async function philosopherActivity(i, token) {
 
     while (running && token === runId) {
 
-        // THINKING
+
         updateStatus(i, "Thinking");
 
         if (!await waitTime(2000, token)) break;
 
-        // HUNGRY
+
         updateStatus(i, "Hungry");
 
-        // REQUEST TWO FORKS
         const acquired = await acquireForks(i, token);
 
         if (!acquired) break;
 
-        // EATING
+  
         if (!await waitTime(2500, token)) break;
 
-        // RELEASE FORKS
+
         updateStatus(i, "Thinking");
 
         processQueue();
@@ -573,9 +541,6 @@ async function philosopherActivity(i, token) {
     }
 }
 
-// ======================================
-// 15. START SIMULATION
-// ======================================
 
 function startSimulation() {
 
@@ -598,9 +563,7 @@ function startSimulation() {
     }
 }
 
-// ======================================
-// 16. PAUSE SIMULATION
-// ======================================
+
 
 function pauseSimulation() {
 
@@ -619,9 +582,6 @@ function pauseSimulation() {
         : "Simulation running.";
 }
 
-// ======================================
-// 17. RESET SIMULATION
-// ======================================
 
 function resetSimulation() {
 
@@ -630,7 +590,7 @@ function resetSimulation() {
 
     runId++;
 
-    // Cancel pending requests
+
     const pending = waitingQueue;
 
     waitingQueue = [];
@@ -639,7 +599,6 @@ function resetSimulation() {
         request.resolve(false);
     });
 
-    // Reset philosopher states
     for (let i = 0; i < TOTAL; i++) {
 
         updateStatus(i, "Thinking");
@@ -655,9 +614,7 @@ function resetSimulation() {
 
 }
 
-// ======================================
-// 18. BUTTON EVENTS
-// ======================================
+
 
 document.getElementById("startBtn").addEventListener(
     "click",
@@ -674,12 +631,10 @@ document.getElementById("resetBtn").addEventListener(
     resetSimulation
 );
 
-// ======================================
-// 19. ANIMATION
-// ======================================
 
 const clock = new THREE.Clock();
 
+let cameraAngle = 0;
 function animate() {
 
     requestAnimationFrame(animate);
@@ -690,7 +645,6 @@ function animate() {
 
         const philosopher = philosophers[i];
 
-        // Small animation
         if (states[i] === "Eating" && !paused) {
 
             philosopher.position.y =
@@ -704,17 +658,30 @@ function animate() {
         } else {
 
             philosopher.position.y = 0;
+
         }
+    }
+
+    if (!paused) {
+
+        cameraAngle += 0.002;
+
+        camera.position.x =
+            Math.cos(cameraAngle) * 10;
+
+        camera.position.z =
+            Math.sin(cameraAngle) * 10;
+
+        camera.position.y = 7;
+
+        camera.lookAt(0, 0, 0);
     }
 
     renderer.render(scene, camera);
 }
-
 animate();
 
-// ======================================
-// 20. RESPONSIVE CANVAS
-// ======================================
+
 
 function resizeScene() {
 
